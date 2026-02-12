@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>💌 A Little Quiz For You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,800;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+<div id="hearts-bg"></div>
+
+<div id="app">
+    <div class="screen active" id="landing">
+        <div class="card">
+            <span class="landing-icon">💌</span>
+            <h1 class="landing-title">Hey Shirin 💕</h1>
+            <p class="landing-desc">I made something  for you<br>
+                - Your secret admirer</p>
+            <button class="btn btn-rose btn-pulse" onclick="startQuiz()">Start Quiz 💘</button>
+        </div>
+    </div>
+    
+    <div class="screen" id="quiz">
+        <div class="card">
+            <div class="prog-wrap">
+                <div class="prog-meta">
+                    <span class="prog-label">Question <span id="qnum">1</span> of <span id="qtotal">5</span></span>
+                    <span class="prog-label" id="pts-lbl">0 pts</span>
+                </div>
+                <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+            </div>
+            <p class="q-text" id="q-text"></p>
+            <div class="options" id="options"></div>
+            <div class="feedback" id="feedback">
+                <span class="fb-ico" id="fb-ico"></span>
+                <span id="fb-msg"></span>
+            </div>
+            <button class="btn btn-rose" id="next-btn" style="display:none" onclick="nextQ()">
+                <span id="next-lbl">Next →</span>
+            </button>
+        </div>
+    </div>
+    
+    <div class="screen" id="results">
+        <div class="card">
+<!--            <svg style="position:absolute;width:0;height:0">-->
+<!--                <defs>-->
+<!--                    <linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%">-->
+<!--                        <stop offset="0%"   stop-color="#ff3d6b"/>-->
+<!--                        <stop offset="100%" stop-color="#ffb347"/>-->
+<!--                    </linearGradient>-->
+<!--                </defs>-->
+<!--            </svg>-->
+            <span class="landing-icon">🥂</span>
+            <h1 class="vq-title">Nice job!</h1>
+            <p class="vq-nudge">Because you did so well, I have one more question...</p>
+            <br>
+            <button class="btn btn-gold" onclick="showValentine()">One more thing… 💘</button>
+        </div>
+    </div>
+    
+    <div class="screen" id="valentine">
+        <div class="card">
+            <span class="landing-icon">😽</span>
+            <h1 class="vq-title">Will you be my Valentine?</h1>
+            <p class="vq-nudge">There's only one correct answer here 😏</p>
+            <br>
+            <div class="vq-btns">
+                <button class="btn btn-rose btn-pulse" onclick="handleYes()">Yes, obviously 💖</button>
+                <br>
+                <button id="dodge-btn" class="btn btn-ghost">Let me think about it 🙄</button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="screen" id="final">
+        <div class="card">
+            <h1 class="final-title">Yayyy!! 🎉</h1>
+            <div class="final-hearts">💕 💖 💕</div>
+            <p class="final-body">
+                I love you more than words can say.<br>
+                Thank you for being my favourite person.<br>
+                Happy Valentine's Day 🌹
+            </p>
+            <br>
+            <button class="btn btn-ghost" onclick="restart()">▶ Play again</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
